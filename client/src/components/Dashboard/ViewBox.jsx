@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import { Routes, Route } from "react-router-dom";
-import Loader from "../Global/Loader";
+import { DashboardTabSkeleton } from "../Skeletons/RouteSkeletons";
 import {
   DashboardCouponsTab as Coupons,
   DashboardOrdersTab as Orders,
@@ -8,23 +8,23 @@ import {
   DashboardUsersTab as Users,
 } from "../../utils/routePreloader";
 
-const TabFallback = (
-  <div className="flex min-h-[50vh] items-center justify-center">
-    <Loader size="lg" />
-  </div>
+// Keyed per tab for the same reason as the page boundaries in App.jsx: a fresh boundary shows the
+// tab skeleton at once instead of the transition holding the previous tab on screen
+const tab = (key, Tab) => (
+  <Suspense key={key} fallback={<DashboardTabSkeleton />}>
+    <Tab />
+  </Suspense>
 );
 
 const ViewBox = () => {
   return (
     <div className="min-w-0">
-      <Suspense fallback={TabFallback}>
-        <Routes>
-          <Route path="/" element={<ProductCatalog />} />
-          <Route path="/orders" element={<Orders />} />
-          <Route path="/users" element={<Users />} />
-          <Route path="/coupons" element={<Coupons />} />
-        </Routes>
-      </Suspense>
+      <Routes>
+        <Route path="/" element={tab("products", ProductCatalog)} />
+        <Route path="/orders" element={tab("orders", Orders)} />
+        <Route path="/users" element={tab("users", Users)} />
+        <Route path="/coupons" element={tab("coupons", Coupons)} />
+      </Routes>
     </div>
   );
 };
