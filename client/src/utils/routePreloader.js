@@ -1,4 +1,4 @@
-import { lazy } from "react";
+import { createElement, lazy, useState } from "react";
 import {
   markRouteLoaded,
   setActiveRoute,
@@ -10,13 +10,13 @@ import {
 // Wraps React.lazy with deduplicated preload() and completion tracking so route chunks are never fetched twice
 export const lazyWithPreload = (importer) => {
   let loadPromise = null;
-  let loaded = false;
+  let loadedModule = null;
 
   const preload = () => {
     if (!loadPromise) {
       loadPromise = importer()
         .then((mod) => {
-          loaded = true;
+          loadedModule = mod;
           return mod;
         })
         .catch((err) => {
@@ -27,9 +27,17 @@ export const lazyWithPreload = (importer) => {
     return loadPromise;
   };
 
-  const Component = lazy(preload);
+  const LazyComponent = lazy(preload);
+
+  // React.lazy suspends for a tick even when the chunk is already in memory, which would flash the
+  // route skeleton. Once preloaded, render the module directly. The choice is fixed per mount so
+  // a page that started lazily is never swapped (and remounted) mid-life.
+  const Component = (props) => {
+    const [Impl] = useState(() => loadedModule?.default ?? LazyComponent);
+    return createElement(Impl, props);
+  };
   Component.preload = preload;
-  Component.isLoaded = () => loaded;
+  Component.isLoaded = () => loadedModule !== null;
   return Component;
 };
 

@@ -4,7 +4,17 @@ import { useDispatch } from "react-redux";
 import ProtectedRoute from "./components/ProtectedRoute";
 import Navbar from "./components/Global/Navbar";
 import Footer from "./components/Global/Footer";
-import Loader from "./components/Global/Loader";
+import {
+  AuthSkeleton,
+  CartSkeleton,
+  DashboardSkeleton,
+  GoogleAuthSkeleton,
+  HistorySkeleton,
+  HomeSkeleton,
+  ProductSkeleton,
+  ShopSkeleton,
+  SuccessSkeleton,
+} from "./components/Skeletons/RouteSkeletons";
 import useAuth from "./Hooks/UseAuth";
 import {
   CartPage as Cart,
@@ -22,10 +32,13 @@ import {
 import "react-toastify/dist/ReactToastify.css";
 import "./App.css";
 
-const PageFallback = (
-  <div className="flex min-h-[60vh] items-center justify-center">
-    <Loader size="lg" />
-  </div>
+// Each route gets its own keyed boundary showing a skeleton of that page. Navigation runs inside a
+// transition, and React keeps an already-visible boundary's old content on screen while the next
+// chunk downloads; a fresh boundary per route shows its skeleton straight away instead.
+const page = (key, Page, Skeleton) => (
+  <Suspense key={key} fallback={<Skeleton />}>
+    <Page />
+  </Suspense>
 );
 
 // Tracks route shifts without subscribing App to preload progress, avoiding extra re-renders
@@ -49,45 +62,43 @@ function App() {
       <div className="flex flex-col min-h-screen">
         <Navbar />
         <main className="flex-grow">
-          <Suspense fallback={PageFallback}>
-            <Routes>
-              <Route path="/" element={<Home />} />
-              <Route path="/login" element={<Login />} />
-              <Route path="/signup" element={<Signup />} />
-              <Route
-                path="/auth/google/success"
-                element={<GoogleAuthSuccess />}
-              />
-              <Route
-                path="/cart"
-                element={
-                  <ProtectedRoute>
-                    <Cart />
-                  </ProtectedRoute>
-                }
-              />
-              <Route path="/shop" element={<Shop />} />
-              <Route path="/shop/:id" element={<ProductDes />} />
-              <Route
-                path="/history"
-                element={
-                  <ProtectedRoute>
-                    <UserHistory />
-                  </ProtectedRoute>
-                }
-              />
-              {/* Applying "*" after the link allows routes to work within that component */}
-              <Route
-                path="/dashboard/*"
-                element={
-                  <ProtectedRoute>
-                    <Dashboard />
-                  </ProtectedRoute>
-                }
-              />
-              <Route path="/success" element={<Success />} />
-            </Routes>
-          </Suspense>
+          <Routes>
+            <Route path="/" element={page("home", Home, HomeSkeleton)} />
+            <Route path="/login" element={page("login", Login, AuthSkeleton)} />
+            <Route path="/signup" element={page("signup", Signup, AuthSkeleton)} />
+            <Route
+              path="/auth/google/success"
+              element={page("googleAuth", GoogleAuthSuccess, GoogleAuthSkeleton)}
+            />
+            <Route
+              path="/cart"
+              element={
+                <ProtectedRoute>
+                  {page("cart", Cart, CartSkeleton)}
+                </ProtectedRoute>
+              }
+            />
+            <Route path="/shop" element={page("shop", Shop, ShopSkeleton)} />
+            <Route path="/shop/:id" element={page("product", ProductDes, ProductSkeleton)} />
+            <Route
+              path="/history"
+              element={
+                <ProtectedRoute>
+                  {page("history", UserHistory, HistorySkeleton)}
+                </ProtectedRoute>
+              }
+            />
+            {/* Applying "*" after the link allows routes to work within that component */}
+            <Route
+              path="/dashboard/*"
+              element={
+                <ProtectedRoute>
+                  {page("dashboard", Dashboard, DashboardSkeleton)}
+                </ProtectedRoute>
+              }
+            />
+            <Route path="/success" element={page("success", Success, SuccessSkeleton)} />
+          </Routes>
         </main>
         <Footer />
       </div>
