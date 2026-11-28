@@ -1,23 +1,26 @@
-import { lazy, Suspense } from "react";
-import { Routes, Route } from "react-router-dom";
+import { Suspense, useEffect } from "react";
+import { Routes, Route, useLocation } from "react-router-dom";
+import { useDispatch } from "react-redux";
 import ProtectedRoute from "./components/ProtectedRoute";
 import Navbar from "./components/Global/Navbar";
 import Footer from "./components/Global/Footer";
 import Loader from "./components/Global/Loader";
+import useAuth from "./Hooks/UseAuth";
+import {
+  CartPage as Cart,
+  DashboardPage as Dashboard,
+  GoogleAuthSuccessPage as GoogleAuthSuccess,
+  HomePage as Home,
+  LoginPage as Login,
+  ProductDesPage as ProductDes,
+  ShopPage as Shop,
+  SignupPage as Signup,
+  SuccessPage as Success,
+  UserHistoryPage as UserHistory,
+  handleRouteTransition,
+} from "./utils/routePreloader";
 import "react-toastify/dist/ReactToastify.css";
 import "./App.css";
-
-// Lazy-loaded route chunks so visitors only download the page they open
-const Home = lazy(() => import("./pages/Home"));
-const Shop = lazy(() => import("./pages/Shop"));
-const Signup = lazy(() => import("./pages/SignUp"));
-const Login = lazy(() => import("./pages/Login"));
-const Cart = lazy(() => import("./pages/Cart"));
-const UserHistory = lazy(() => import("./pages/UserHistory"));
-const ProductDes = lazy(() => import("./pages/ProductDes"));
-const Dashboard = lazy(() => import("./pages/Dashboard"));
-const Success = lazy(() => import("./pages/Success"));
-const GoogleAuthSuccess = lazy(() => import("./components/GoogleAuthSuccess"));
 
 const PageFallback = (
   <div className="flex min-h-[60vh] items-center justify-center">
@@ -25,9 +28,24 @@ const PageFallback = (
   </div>
 );
 
+// Tracks route shifts without subscribing App to preload progress, avoiding extra re-renders
+const RoutePreloader = () => {
+  const { pathname } = useLocation();
+  const { user } = useAuth();
+  const dispatch = useDispatch();
+  const isAdmin = user?.role === "admin" || user?.role === "superAdmin";
+
+  useEffect(() => {
+    handleRouteTransition(pathname, { dispatch, isAdmin });
+  }, [pathname, dispatch, isAdmin]);
+
+  return null;
+};
+
 function App() {
   return (
     <>
+      <RoutePreloader />
       <div className="flex flex-col min-h-screen">
         <Navbar />
         <main className="flex-grow">

@@ -4,6 +4,7 @@ import cartReducer from "./Slice/cartSlice";
 import dashboardReducer from "./Slice/DashboardSlice";
 import authReducer from "./Slice/authSlice";
 import homeReducer from "./Slice/homeSlice";
+import routePreloadReducer from "./Slice/routePreloadSlice";
 
 import userHistoryReducer from "./Slice/userHistorySlice";
 
@@ -14,6 +15,7 @@ const store = configureStore({
     dashboard: dashboardReducer,
     auth: authReducer,
     home: homeReducer,
+    routePreload: routePreloadReducer,
 
     userHistory: userHistoryReducer,
   },
