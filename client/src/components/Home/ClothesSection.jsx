@@ -64,7 +64,7 @@ const ClothesSection = () => {
             {FAN.map((item, index) => (
               <motion.div
                 key={item.label}
-                className="absolute bottom-0 left-[calc(var(--spread)*48px)] w-[112px] hover:z-10 sm:left-[calc(var(--spread)*64px)] sm:w-[140px] md:left-[calc(var(--spread)*70px)] md:w-[160px] xl:left-[calc(var(--spread)*88px)] xl:w-[190px]"
+                className="absolute bottom-0 left-[calc(var(--spread)*48px)] w-[112px] hover:z-10 max-[379px]:left-[calc(var(--spread)*38px)] max-[379px]:w-[92px] sm:left-[calc(var(--spread)*64px)] sm:w-[140px] md:left-[calc(var(--spread)*70px)] md:w-[160px] xl:left-[calc(var(--spread)*88px)] xl:w-[190px]"
                 style={{ "--spread": item.spread, x: "-50%", transformOrigin: "50% 150%" }}
                 initial={reduceMotion ? false : { rotate: 0, y: 60, opacity: 0 }}
                 whileInView={{ rotate: item.angle, y: -item.lift, opacity: 1 }}

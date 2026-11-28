@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Screens tall enough for decorative extras such as the hero scroll hint */
+@custom-variant tall (@media (min-height: 700px));
+
 /* Fonts are self-hosted so the CSP (font-src/style-src 'self') needs no third-party origins */
 @font-face {
   font-family: "Manrope";
