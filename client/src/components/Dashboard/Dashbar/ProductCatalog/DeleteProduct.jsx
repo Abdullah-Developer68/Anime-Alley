@@ -67,7 +67,7 @@ const DeleteProduct = () => {
       description="It will be removed from the shop and its image deleted. This can't be undone."
       preview={
         <DeletePreview
-          media={<img src={selectedProduct.image} alt="" className="h-12 w-12 shrink-0 rounded-lg bg-white/5 object-cover" />}
+          media={<img src={selectedProduct.image} alt="" className="object-cover w-12 h-12 rounded-lg shrink-0 bg-white/5" />}
           title={selectedProduct.name}
           details={[`#${selectedProduct.productID} · ${selectedProduct.category}`, formatMoney(selectedProduct.price)]}
         />
