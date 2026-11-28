@@ -1,21 +1,13 @@
 import ParallaxGrid from "./ParallaxGrid";
-import assets from "../../assets/asset";
 import { Link } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { setCategory } from "../../redux/Slice/shopSlice";
-
-const COMICS = [
-  { img: assets.dragonBallComic, label: "Dragon Ball Z" },
-  { img: assets.narutoComic, label: "Naruto" },
-  { img: assets.pokemonComic, label: "Pokemon" },
-  { img: assets.saoComic, label: "SAO" },
-];
 
 const ComicsSection = () => {
   const dispatch = useDispatch();
   return (
     <section className="relative flex h-[560px] w-full items-center justify-center overflow-hidden bg-ink-950 sm:h-[620px] md:h-[690px]">
-      <ParallaxGrid items={COMICS} />
+      <ParallaxGrid />
 
       {/* Edge fades and a centre vignette keep the heading readable over the moving cards */}
       <div className="pointer-events-none absolute inset-0 bg-linear-to-b from-ink-950 via-transparent to-ink-950" />
