@@ -128,14 +128,14 @@
   --color-yellow-900: oklch(0.414 0.112 45.904);
   --color-yellow-950: oklch(0.279 0.077 45.635);
 
-  --animate-marquee: marquee var(--marquee-duration, 45s) linear infinite;
+  --animate-grid-scroll: grid-scroll var(--grid-duration, 40s) linear infinite;
 
-  @keyframes marquee {
+  @keyframes grid-scroll {
     from {
-      transform: translateX(0);
+      transform: translateY(0);
     }
     to {
-      transform: translateX(-50%);
+      transform: translateY(-50%);
     }
   }
 }
