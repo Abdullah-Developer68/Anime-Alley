@@ -14,6 +14,7 @@ import api from "../../api/api";
 import { toast } from "react-toastify";
 import { Tag } from "lucide-react";
 import { formatPrice } from "../../utils/formatPrice";
+import Loader from "../Global/Loader";
 
 const CouponModal = () => {
   const dispatch = useDispatch();
@@ -281,26 +282,7 @@ const CouponModal = () => {
                 {/* Spinner state */}
                 {isValidating && (
                   <span className="flex items-center gap-1.5">
-                    <svg
-                      className="w-4 h-4 text-black animate-spin"
-                      xmlns="http://www.w3.org/2000/svg"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                    >
-                      <circle
-                        className="opacity-25"
-                        cx="12"
-                        cy="12"
-                        r="10"
-                        stroke="currentColor"
-                        strokeWidth="4"
-                      />
-                      <path
-                        className="opacity-75"
-                        fill="currentColor"
-                        d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"
-                      />
-                    </svg>
+                    <Loader size="xs" inline />
                     <span className="text-xs">Checking</span>
                   </span>
                 )}
@@ -402,26 +384,7 @@ const CouponModal = () => {
             >
               {isProceeding ? (
                 <>
-                  <svg
-                    className="w-4 h-4 text-black animate-spin"
-                    xmlns="http://www.w3.org/2000/svg"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                  >
-                    <circle
-                      className="opacity-25"
-                      cx="12"
-                      cy="12"
-                      r="10"
-                      stroke="currentColor"
-                      strokeWidth="4"
-                    />
-                    <path
-                      className="opacity-75"
-                      fill="currentColor"
-                      d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"
-                    />
-                  </svg>
+                  <Loader size="xs" inline />
                   <span>Processing...</span>
                 </>
               ) : (

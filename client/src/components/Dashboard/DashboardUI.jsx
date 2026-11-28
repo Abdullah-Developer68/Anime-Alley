@@ -1,4 +1,5 @@
 import PropTypes from "prop-types";
+import Loader from "../Global/Loader";
 
 // Title row shared by every dashboard page; the left padding clears the drawer toggle on narrow screens
 export const PageHeader = ({ title, subtitle, children }) => (
@@ -26,7 +27,7 @@ export const ToolbarButton = ({ icon: Icon, label, variant = "neutral", spin = f
     className={`flex h-9 cursor-pointer items-center gap-2 rounded-lg px-3 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${BUTTON_VARIANTS[variant]}`}
     {...props}
   >
-    <Icon aria-hidden="true" className={`h-4 w-4 ${spin ? "animate-spin" : ""}`} />
+    {spin ? <Loader size="xs" inline /> : <Icon aria-hidden="true" className="h-4 w-4" />}
     <span className="max-sm:sr-only">{label}</span>
   </button>
 );

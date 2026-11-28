@@ -1,8 +1,7 @@
 import PropTypes from "prop-types";
 import { Pencil, Trash2 } from "lucide-react";
 import assets from "../../assets/asset";
-
-const SKELETON_ROWS = 6;
+import Loader from "../Global/Loader";
 
 const alignClass = (align) => (align === "right" ? "text-right" : "text-left");
 
@@ -43,17 +42,13 @@ const DataTable = ({ columns, rows, rowKey, loading, error, emptyMessage, action
               </tr>
             </thead>
             <tbody className="divide-y divide-white/[0.06]">
-              {status === "loading" &&
-                Array.from({ length: SKELETON_ROWS }, (_, i) => (
-                  <tr key={i}>
-                    {columns.map((col) => (
-                      <td key={col.key} className="px-4 py-4">
-                        <div className={`h-3.5 animate-pulse rounded bg-white/[0.06] ${col.align === "right" ? "ml-auto w-14" : "w-3/4"}`} />
-                      </td>
-                    ))}
-                    {actions && <td className="px-4 py-4" />}
-                  </tr>
-                ))}
+              {status === "loading" && (
+                <tr>
+                  <td colSpan={columns.length + (actions ? 1 : 0)} className="py-12">
+                    <Loader size="lg" />
+                  </td>
+                </tr>
+              )}
               {(status === "error" || status === "empty") && (
                 <tr>
                   <td colSpan={columns.length + (actions ? 1 : 0)}>{message}</td>
@@ -78,14 +73,9 @@ const DataTable = ({ columns, rows, rowKey, loading, error, emptyMessage, action
       {/* Narrow layout */}
       <div className="@2xl:hidden" aria-busy={loading || undefined}>
         {status === "loading" && (
-          <ul className="divide-y divide-white/[0.06]">
-            {Array.from({ length: 3 }, (_, i) => (
-              <li key={i} className="space-y-3 p-4">
-                <div className="h-4 w-1/2 animate-pulse rounded bg-white/[0.06]" />
-                <div className="h-3 w-3/4 animate-pulse rounded bg-white/[0.06]" />
-              </li>
-            ))}
-          </ul>
+          <div className="py-12">
+            <Loader size="lg" />
+          </div>
         )}
         {(status === "error" || status === "empty") && message}
         {status === "rows" && (

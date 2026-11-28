@@ -4,6 +4,7 @@ import { useDispatch } from "react-redux";
 import { emptyCartLocal } from "../redux/Slice/cartSlice";
 import assets from "../assets/asset";
 import api from "../api/api";
+import Loader from "../components/Global/Loader";
 
 const Success = () => {
   const navigate = useNavigate();
@@ -94,7 +95,7 @@ const Success = () => {
               <br />
               Redirecting to your order history...
             </p>
-            <div className="w-full h-2 rounded-full bg-green-500 animate-pulse" />
+            <Loader size="md" />
           </>
         )}
       </div>

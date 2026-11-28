@@ -4,6 +4,7 @@ import useAuth from "../Hooks/UseAuth";
 import { toast } from "react-toastify";
 import api from "../api/api";
 import { checkAndHandleUserChange, saveAuthTokens } from "../utils/userSessionManager";
+import Loader from "./Global/Loader";
 
 const GoogleAuthSuccess = () => {
   const navigate = useNavigate();
@@ -66,7 +67,9 @@ const GoogleAuthSuccess = () => {
   return (
     <div className="flex items-center justify-center w-full h-screen bg-transparent">
       <div className="text-center">
-        <div className="w-16 h-16 mx-auto mb-4 border-4 border-pink-500 rounded-full border-t-transparent animate-spin"></div>
+        <div className="mb-4">
+          <Loader size="xl" />
+        </div>
         <p className="text-lg text-gray-600">
           Completing Google authentication...
         </p>

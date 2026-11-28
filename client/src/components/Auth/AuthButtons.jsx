@@ -1,7 +1,7 @@
 import { useSelector } from "react-redux";
-import { Loader2 } from "lucide-react";
 import api from "../../api/api";
 import { selectAuthCopy } from "./authCopy";
+import Loader from "../Global/Loader";
 
 export const SubmitButton = () => {
   const loading = useSelector((state) => state.auth.loading);
@@ -14,7 +14,7 @@ export const SubmitButton = () => {
       aria-busy={loading}
       className="flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-pink-500 text-sm font-semibold text-slate-950 shadow-lg shadow-pink-500/20 transition hover:bg-pink-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900 disabled:cursor-not-allowed disabled:opacity-70"
     >
-      {loading && <Loader2 aria-hidden="true" className="h-4 w-4 animate-spin" />}
+      {loading && <Loader size="xs" inline />}
       {loading ? submitting : submit}
     </button>
   );

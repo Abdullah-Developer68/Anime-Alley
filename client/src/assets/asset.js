@@ -52,7 +52,6 @@ import processing from "./img/Dashboard/processing.svg";
 import pending from "./img/Dashboard/pending.svg";
 import shipped from "./img/Dashboard/shipped.svg";
 import delivered from "./img/Dashboard/delivered.svg";
-import loader from "./img/loader.svg";
 import activeCoupons from "./img/Dashboard/activeCoupons.svg";
 import couponUsage from "./img/Dashboard/couponUsage.svg";
 import couponDiscount from "./img/Dashboard/couponDiscount.svg";
@@ -113,7 +112,6 @@ const assets = {
   delivered,
   pending,
   shipped,
-  loader,
   activeCoupons,
   couponUsage,
   couponDiscount,

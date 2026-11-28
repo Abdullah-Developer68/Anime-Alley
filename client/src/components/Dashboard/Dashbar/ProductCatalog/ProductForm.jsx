@@ -17,9 +17,10 @@ import ClothesShoesFields from "./ProductFormSections/ClothesShoesFields";
 import ToysFields from "./ProductFormSections/ToysFields";
 import ProductImageUpload from "./ProductFormSections/ProductImageUpload";
 import CategoryPicker from "./ProductFormSections/CategoryPicker";
-import { Loader2, X } from "lucide-react";
+import { X } from "lucide-react";
 import PropTypes from "prop-types";
 import { splitList } from "./ProductFormSections/constants";
+import Loader from "../../../Global/Loader";
 
 // Titled block of the form; the step number makes the top-to-bottom order explicit
 const FormSection = ({ step, title, hint, children }) => (
@@ -332,7 +333,7 @@ const ProductForm = () => {
                 disabled={isSubmitting}
                 className="flex h-10 cursor-pointer items-center justify-center gap-2 rounded-lg bg-pink-500 px-5 text-sm font-semibold text-ink-950 transition-colors hover:bg-pink-400 disabled:cursor-wait disabled:opacity-70"
               >
-                {isSubmitting && <Loader2 aria-hidden="true" className="h-4 w-4 animate-spin" />}
+                {isSubmitting && <Loader size="xs" inline />}
                 {isSubmitting ? "Saving…" : editProduct ? "Save changes" : "Create product"}
               </button>
             </div>

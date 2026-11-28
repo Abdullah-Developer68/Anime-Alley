@@ -1,6 +1,7 @@
 import { Navigate, useLocation } from "react-router-dom";
 import useAuth from "../Hooks/UseAuth";
 import PropTypes from "prop-types";
+import Loader from "./Global/Loader";
 
 const ProtectedRoute = ({ children }) => {
   const { user, loading } = useAuth();
@@ -10,7 +11,7 @@ const ProtectedRoute = ({ children }) => {
   if (loading) {
     return (
       <div className="flex items-center justify-center w-full h-screen bg-transparent">
-        <div className="w-16 h-16 border-4 border-pink-500 rounded-full border-t-transparent animate-spin"></div>
+        <Loader size="xl" />
       </div>
     );
   }

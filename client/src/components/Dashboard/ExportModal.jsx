@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { toast } from "react-toastify";
-import { Loader2, X } from "lucide-react";
+import { X } from "lucide-react";
 import api from "../../api/api";
 import assets from "../../assets/asset";
 import { closeExportModal } from "../../redux/Slice/DashboardSlice";
+import Loader from "../Global/Loader";
 
 const FORMATS = [
   { id: "excel", label: "Excel workbook", hint: "Sortable .xlsx with one row per record", extension: "xlsx", icon: assets.excel },
@@ -100,7 +101,7 @@ const ExportModal = () => {
                 <span className="block text-sm font-medium text-white">{format.label}</span>
                 <span className="block text-xs text-ink-400">{format.hint}</span>
               </span>
-              {pendingFormat === format.id && <Loader2 aria-hidden="true" className="h-4 w-4 animate-spin text-ink-300" />}
+              {pendingFormat === format.id && <Loader size="xs" inline />}
             </button>
           ))}
         </div>

@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef } from "react";
 import PropTypes from "prop-types";
-import { Loader2, ShieldAlert, Trash2, X } from "lucide-react";
+import { ShieldAlert, Trash2, X } from "lucide-react";
+import Loader from "../Global/Loader";
 
 // Shared shell for every "delete X" dialog: what is being deleted, a typed confirmation, and one red button.
 // Each caller keeps its own state and API call; this only renders.
@@ -122,7 +123,7 @@ const ConfirmDeleteDialog = ({
             disabled={!canConfirm}
             className="flex h-10 cursor-pointer items-center justify-center gap-2 rounded-lg bg-red-500 px-4 text-sm font-semibold text-white transition-colors hover:bg-red-600 disabled:cursor-not-allowed disabled:bg-white/[0.06] disabled:text-ink-500"
           >
-            {isDeleting && <Loader2 aria-hidden="true" className="h-4 w-4 animate-spin" />}
+            {isDeleting && <Loader size="xs" inline />}
             {isDeleting ? "Deleting…" : confirmLabel}
           </button>
         </div>

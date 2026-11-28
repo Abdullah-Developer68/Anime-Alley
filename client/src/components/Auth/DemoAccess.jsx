@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
-import { Crown, Loader2, Sparkles, User } from "lucide-react";
+import { Crown, Sparkles, User } from "lucide-react";
 import useAuth from "../../Hooks/UseAuth";
 import api from "../../api/api";
 import { checkAndHandleUserChange, saveAuthTokens } from "../../utils/userSessionManager";
+import Loader from "../Global/Loader";
 
 const DEMO_ROLES = [
   {
@@ -74,7 +75,7 @@ const DemoAccess = () => {
             className={`flex h-10 cursor-pointer items-center justify-center gap-2 rounded-lg border text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-60 ${className}`}
           >
             {loadingRole === role ? (
-              <Loader2 aria-hidden="true" className="h-4 w-4 animate-spin" />
+              <Loader size="xs" inline />
             ) : (
               <Icon aria-hidden="true" className="h-4 w-4" />
             )}
