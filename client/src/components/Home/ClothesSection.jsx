@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { useDispatch } from "react-redux";
-import { motion, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 import { ArrowRight, Ghost } from "lucide-react";
 import { setCategory } from "../../redux/Slice/shopSlice";
 import assets from "../../assets/asset";
@@ -62,7 +62,7 @@ const ClothesSection = () => {
           {/* Zero-size anchor where the cards' pivots meet, near the bottom of the fan area */}
           <div className="absolute bottom-[10%] left-1/2 h-0 w-0">
             {FAN.map((item, index) => (
-              <motion.div
+              <m.div
                 key={item.label}
                 className="absolute bottom-0 left-[calc(var(--spread)*48px)] w-[112px] hover:z-10 max-[379px]:left-[calc(var(--spread)*38px)] max-[379px]:w-[92px] sm:left-[calc(var(--spread)*64px)] sm:w-[140px] md:left-[calc(var(--spread)*70px)] md:w-[160px] xl:left-[calc(var(--spread)*88px)] xl:w-[190px]"
                 style={{ "--spread": item.spread, x: "-50%", transformOrigin: "50% 150%" }}
@@ -72,7 +72,7 @@ const ClothesSection = () => {
                 viewport={{ once: true, amount: 0.3 }}
                 transition={{ type: "spring", stiffness: 90, damping: 15, delay: index * 0.08 }}
               >
-                <motion.div
+                <m.div
                   style={{ transformOrigin: "50% 150%" }}
                   animate={reduceMotion ? undefined : { rotate: [0, 1.4, 0, -1.4, 0] }}
                   transition={{ duration: 6 + index, repeat: Infinity, ease: "easeInOut" }}
@@ -96,8 +96,8 @@ const ClothesSection = () => {
                       </figcaption>
                     </figure>
                   </Link>
-                </motion.div>
-              </motion.div>
+                </m.div>
+              </m.div>
             ))}
           </div>
         </div>

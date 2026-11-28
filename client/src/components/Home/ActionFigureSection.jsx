@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { useDispatch } from "react-redux";
-import { motion, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 import { ArrowRight, Swords } from "lucide-react";
 import { setCategory } from "../../redux/Slice/shopSlice";
 import assets from "../../assets/asset";
@@ -22,7 +22,7 @@ const ActionFigureSection = () => {
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-48 bg-linear-to-t from-ink-950 to-transparent" />
 
       <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col items-center gap-4 px-6 py-16 lg:flex-row lg:gap-10 lg:px-10">
-        <motion.div
+        <m.div
           className="flex max-w-md flex-col items-center text-center lg:flex-1 lg:items-start lg:text-left"
           initial={reduceMotion ? false : { opacity: 0, x: -40 }}
           whileInView={{ opacity: 1, x: 0 }}
@@ -47,7 +47,7 @@ const ActionFigureSection = () => {
             Explore Now
             <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
           </Link>
-        </motion.div>
+        </m.div>
 
         {/* The stage: outlined word and spotlight behind, a glowing display stand beneath */}
         <div className="relative flex h-[400px] w-full max-w-[460px] items-end justify-center sm:h-[480px] lg:h-[620px] lg:max-w-none lg:flex-1">
@@ -63,14 +63,14 @@ const ActionFigureSection = () => {
             aria-hidden="true"
             className="absolute bottom-0 left-1/2 h-12 w-60 -translate-x-1/2 rounded-[50%] border-2 border-pink-500/70 bg-linear-to-b from-pink-500/25 to-ink-950/80 shadow-[0_0_40px_-4px_var(--color-pink-500)] sm:w-72 lg:h-16 lg:w-96"
           />
-          <motion.div
+          <m.div
             aria-hidden="true"
             className="absolute bottom-3 left-1/2 h-5 w-40 -translate-x-1/2 rounded-[50%] bg-black/80 blur-md sm:w-48 lg:bottom-4 lg:w-60"
             animate={reduceMotion ? undefined : { scaleX: [1, 0.82, 1], opacity: [0.85, 0.55, 0.85] }}
             transition={FLOAT}
           />
 
-          <motion.img
+          <m.img
             src={assets.jin}
             alt="Action figure of a martial arts fighter"
             draggable="false"

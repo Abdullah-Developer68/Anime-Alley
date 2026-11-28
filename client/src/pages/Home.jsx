@@ -1,8 +1,12 @@
+import { LazyMotion } from "framer-motion";
 import Banner from "../components/Home/Banner";
 import ComicsSection from "../components/Home/ComicsSection";
 import ClothesSection from "../components/Home/ClothesSection";
 import ActionFigureSection from "../components/Home/ActionFigureSection";
 import useStickyOffset from "../Hooks/useStickyOffset";
+
+const loadMotionFeatures = () =>
+  import("../utils/motionFeatures").then((mod) => mod.default);
 
 const Home = () => {
   const [comicsRef, comicsTop] = useStickyOffset("comics");
@@ -10,7 +14,7 @@ const Home = () => {
   const [actionFiguresRef, actionFiguresTop] = useStickyOffset("actionFigures");
 
   return (
-    <>
+    <LazyMotion features={loadMotionFeatures} strict>
       <Banner />
 
       <div className="h-1 w-full bg-pink-500" />
@@ -29,7 +33,7 @@ const Home = () => {
       <div ref={actionFiguresRef} className="sticky z-30" style={{ top: actionFiguresTop }}>
         <ActionFigureSection />
       </div>
-    </>
+    </LazyMotion>
   );
 };
 

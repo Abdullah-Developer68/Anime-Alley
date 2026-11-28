@@ -2,11 +2,14 @@ import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { closeSidebar } from "../../redux/Slice/DashboardSlice";
-import { motion, AnimatePresence } from "framer-motion";
+import { LazyMotion, AnimatePresence, m } from "framer-motion";
 import DashboardNavDock from "./DashboardNavDock";
 import ProductSidebarFilters from "./Dashbar/ProductSidebarFilters";
 import { X } from "lucide-react";
 import useDashboardDrawer from "../../Hooks/useDashboardDrawer";
+
+const loadMotionFeatures = () =>
+  import("../../utils/motionFeatures").then((mod) => mod.default);
 
 const Dashbar = () => {
   const dispatch = useDispatch();
@@ -97,42 +100,44 @@ const Dashbar = () => {
 
   if (isMobile) {
     return (
-      <AnimatePresence>
-        {isSidebarOpen && (
-          <>
-            {/* Backdrop: dims the page and closes the drawer when tapped */}
-            <motion.div
-              key="dashbar-backdrop"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => dispatch(closeSidebar())}
-              className="fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm"
-            />
-            <motion.div
-              key="dashbar-mobile"
-              role="dialog"
-              aria-modal="true"
-              aria-label="Dashboard menu"
-              initial="hidden"
-              animate="visible"
-              exit="exit"
-              variants={sidebarVariants}
-              className="fixed left-0 top-0 z-[70] flex h-dvh w-[min(300px,85vw)] flex-col overflow-y-auto border-r border-white/10 bg-zinc-950 p-5 text-white shadow-2xl scrollbar-thin scrollbar-thumb-white/10"
-            >
-              <button
-                type="button"
-                className="absolute right-3 top-3 flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg text-white/70 transition hover:bg-white/10 hover:text-white"
+      <LazyMotion features={loadMotionFeatures} strict>
+        <AnimatePresence>
+          {isSidebarOpen && (
+            <>
+              {/* Backdrop: dims the page and closes the drawer when tapped */}
+              <m.div
+                key="dashbar-backdrop"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
                 onClick={() => dispatch(closeSidebar())}
-                aria-label="Close dashboard menu"
+                className="fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm"
+              />
+              <m.div
+                key="dashbar-mobile"
+                role="dialog"
+                aria-modal="true"
+                aria-label="Dashboard menu"
+                initial="hidden"
+                animate="visible"
+                exit="exit"
+                variants={sidebarVariants}
+                className="fixed left-0 top-0 z-[70] flex h-dvh w-[min(300px,85vw)] flex-col overflow-y-auto border-r border-white/10 bg-zinc-950 p-5 text-white shadow-2xl scrollbar-thin scrollbar-thumb-white/10"
               >
-                <X aria-hidden="true" className="h-5 w-5" />
-              </button>
-              {navContent}
-            </motion.div>
-          </>
-        )}
-      </AnimatePresence>
+                <button
+                  type="button"
+                  className="absolute right-3 top-3 flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg text-white/70 transition hover:bg-white/10 hover:text-white"
+                  onClick={() => dispatch(closeSidebar())}
+                  aria-label="Close dashboard menu"
+                >
+                  <X aria-hidden="true" className="h-5 w-5" />
+                </button>
+                {navContent}
+              </m.div>
+            </>
+          )}
+        </AnimatePresence>
+      </LazyMotion>
     );
   }
 
