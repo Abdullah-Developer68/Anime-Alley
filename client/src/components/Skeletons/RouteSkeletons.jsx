@@ -9,30 +9,6 @@ const times = (count) => Array.from({ length: count }, (_, i) => i);
 // Spread on every skeleton root so screen readers hear one "Loading page" instead of empty boxes
 const busy = { role: "status", "aria-busy": true, "aria-label": "Loading page" };
 
-export const HomeSkeleton = () => (
-  <section
-    {...busy}
-    className="relative mt-[52px] flex h-[calc(100svh-52px)] min-h-[560px] max-h-[880px] w-full items-end bg-ink-950 md:mt-16 md:h-[calc(100svh-64px)] md:min-h-[600px] md:items-center"
-  >
-    <div className="mx-auto w-full max-w-6xl px-6 pb-14 pt-10 md:px-10 md:py-16">
-      <div className="flex max-w-xl flex-col items-start">
-        <div className="skeleton h-6 w-56 rounded-full" />
-        <div className="skeleton mt-5 h-12 w-72 rounded-lg sm:h-14 sm:w-96 lg:h-20 lg:w-[34rem]" />
-        <div className="mt-5 w-full max-w-md space-y-2">
-          <div className="skeleton h-4 w-full rounded" />
-          <div className="skeleton h-4 w-3/4 rounded" />
-        </div>
-        <div className="skeleton mt-8 h-12 w-40 rounded-lg sm:h-14 sm:w-44" />
-        <div className="mt-8 flex flex-wrap gap-2">
-          {times(4).map((i) => (
-            <div key={i} className="skeleton h-8 w-20 rounded-full" />
-          ))}
-        </div>
-      </div>
-    </div>
-  </section>
-);
-
 const ProductCardSkeleton = () => (
   <div className="w-full max-w-[200px] overflow-hidden rounded-xl border border-white/[0.08] bg-ink-900">
     <div className="skeleton aspect-[3/4] rounded-none" />

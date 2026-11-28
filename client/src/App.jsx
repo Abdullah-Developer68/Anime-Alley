@@ -10,7 +10,6 @@ import {
   DashboardSkeleton,
   GoogleAuthSkeleton,
   HistorySkeleton,
-  HomeSkeleton,
   ProductSkeleton,
   ShopSkeleton,
   SuccessSkeleton,
@@ -35,8 +34,9 @@ import "./App.css";
 // Each route gets its own keyed boundary showing a skeleton of that page. Navigation runs inside a
 // transition, and React keeps an already-visible boundary's old content on screen while the next
 // chunk downloads; a fresh boundary per route shows its skeleton straight away instead.
+// Home passes no skeleton: it renders nothing until its chunk arrives
 const page = (key, Page, Skeleton) => (
-  <Suspense key={key} fallback={<Skeleton />}>
+  <Suspense key={key} fallback={Skeleton ? <Skeleton /> : null}>
     <Page />
   </Suspense>
 );
@@ -63,7 +63,7 @@ function App() {
         <Navbar />
         <main className="flex-grow">
           <Routes>
-            <Route path="/" element={page("home", Home, HomeSkeleton)} />
+            <Route path="/" element={page("home", Home)} />
             <Route path="/login" element={page("login", Login, AuthSkeleton)} />
             <Route path="/signup" element={page("signup", Signup, AuthSkeleton)} />
             <Route
