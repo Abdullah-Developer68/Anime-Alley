@@ -1,0 +1,42 @@
+[
+  {
+    "productID": "C1",
+    "name": "Naruto Comic",
+    "description": "A young ninja wants to lead his village.",
+    "price": 15,
+    "image": "/src/assets/img/narutoComic.jpg",
+    "category": "comics",
+    "genres": ["action"],
+    "variants": [{ "label": "V1", "stock": 10 }, { "label": "V2", "stock": 0 }]
+  },
+  {
+    "productID": "C2",
+    "name": "Pokemon Comic",
+    "description": "A trainer travels with his Pokemon.",
+    "price": 10,
+    "image": "/src/assets/img/pokemonComic.webp",
+    "category": "comics",
+    "genres": ["adventure"],
+    "variants": [{ "label": "V1", "stock": 10 }]
+  },
+  {
+    "productID": "C3",
+    "name": "Dragon Ball Comic",
+    "description": "Goku searches for the Dragon Balls.",
+    "price": 20,
+    "image": "/src/assets/img/dragonBallComic.webp",
+    "category": "comics",
+    "genres": ["action", "comedy"],
+    "variants": [{ "label": "V1", "stock": 10 }]
+  },
+  {
+    "productID": "T1",
+    "name": "Jin Figure",
+    "description": "A collectible action figure.",
+    "price": 40,
+    "image": "/src/assets/img/homePics/jin.webp",
+    "category": "toys",
+    "toyType": "action-figure",
+    "variants": [{ "label": "Default", "stock": 5 }]
+  }
+]

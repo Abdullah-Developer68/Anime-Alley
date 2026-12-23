@@ -1,0 +1,16 @@
+{
+  "name": "anime-alley-e2e",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:api": "playwright test --grep @api",
+    "report": "playwright show-report",
+    "codegen": "playwright codegen http://localhost:5173"
+  },
+  "devDependencies": {
+    "@playwright/mcp": "^0.0.88",
+    "@playwright/test": "^1.66.1",
+    "mongodb-memory-server": "^12.1.0"
+  }
+}

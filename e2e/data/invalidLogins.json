@@ -1,0 +1,4 @@
+[
+  { "title": "empty email", "email": "", "password": "Pass1234", "error": "Email is required" },
+  { "title": "empty password", "email": "user@test.com", "password": "", "error": "Password is required" }
+]

@@ -1,0 +1,31 @@
+name: Playwright Tests
+
+on:
+  push:
+    branches: [AST]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm ci --prefix client
+      - run: npm ci --prefix server
+      - run: npm ci --prefix e2e
+      - run: npx playwright install --with-deps
+        working-directory: e2e
+      - run: npx playwright test
+        working-directory: e2e
+      # Saves the report even when a test fails
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: playwright-report
+          path: e2e/playwright-report
